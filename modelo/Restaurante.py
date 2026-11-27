@@ -10,12 +10,12 @@ class Restaurante():
         for x in range(quantidade_mesas):
             self.mesas.append(Mesa())
 
-    def abrir_pedido(mesa: Mesa, itens: list[ItemPedido]):
+    def abrir_pedido(self, mesa: Mesa, itens: list[(ItemPedido, int)]):
         lista_cardapio = []
 
         for item in itens:
-            item_encontrado, indice = self.cardapio.buscar_item(item)
-            lista_cardapio.append(item_encontrado)
+            item_encontrado, indice = self.cardapio.buscar_item(item[0])
+            lista_cardapio.append((item_encontrado, item[1]))
         
         pedido = Pedido(lista_cardapio)
         mesa.adicionar_pedido(pedido)

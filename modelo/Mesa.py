@@ -7,14 +7,15 @@ class Mesa():
         self.pedidos: list[Pedido] = []
         self.desconto: Desconto
     
-    def adicionar_pedido(self, pedido: Pedido):
+    def adicionar_pedido(self, pedido_adicionado: Pedido):
         self.livre = False
             
         for pedido in self.pedidos:
             if(pedido.aberto):
-                raise PedidoAbertoError(f"Já existe um pedido aberto para essa mesa: {pedido}")
+                pedido.adicionar_itens(pedido_adicionado.itens_pedido)
+                return
             
-        self.pedidos.append(pedido)
+        self.pedidos.append(pedido_adicionado)
     
     @property
     def conta_final(self, desconto_atendente: int = 0):
