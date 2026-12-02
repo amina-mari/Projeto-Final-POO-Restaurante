@@ -6,6 +6,7 @@ class Mesa():
         self.livre = True
         self.pedidos: list[Pedido] = []
         self.desconto: Desconto
+        self.contas_fechadas = []
     
     def adicionar_pedido(self, pedido_adicionado: Pedido):
         self.livre = False
@@ -32,11 +33,13 @@ class Mesa():
             for item_pedido in pedido.itens_pedido:
                 if(item_pedido.nome in itens.keys()):
                     itens[item_pedido.nome] = {
+                        "categoria": item_pedido.__class__,
                         "quantidade": itens[item_pedido.nome].quantidade + item_pedido.quantidade,
                         "valor": itens[item_pedido.nome].valor + item_pedido.quantidade * item_pedido.valor
                     }
                 else:
                     itens[item_pedido.nome] = {
+                        "categoria": item_pedido.__class__,
                         "quantidade": item_pedido.quantidade,
                         "valor": item_pedido.quantidade * item_pedido.valor
                     }
@@ -56,11 +59,13 @@ class Mesa():
         
         else:
             self.desconto = SemDesconto()
+
+        subtotal_com_desconto = self.desconto.calcular(subtotal)
+
+        desconto = self.desconto.calcular(1)
         
-        subtotal = self.desconto.calcular(subtotal)
-        
-        total = subtotal * taxa_servico
+        total = subtotal_com_desconto * taxa_servico
 
         self.livre = True
 
-        return (itens, subtotal, total, taxa_servico)
+        self.contas_fechadas.append((itens, subtotal, desconto, taxa_servico, total))
