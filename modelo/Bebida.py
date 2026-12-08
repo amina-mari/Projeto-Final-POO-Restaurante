@@ -1,4 +1,4 @@
-from item_pedido import ItemPedido
+from modelo.ItemPedido import ItemPedido
 
 
 class Bebida(ItemPedido):
