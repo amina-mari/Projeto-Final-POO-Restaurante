@@ -7,10 +7,6 @@ class ItemPedido(ABC):
         self.valor = valor
         self.descricao = descricao
 
-    @property
-    def categoria(self):
-        return self.__class__.__name__
-
     @abstractmethod
     def tempo_preparo_minutos(self):
         pass
