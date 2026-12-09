@@ -1,12 +1,6 @@
-from __future__ import annotations
-
-from typing import TYPE_CHECKING
-
 from modelo.Desconto import Desconto
 from modelo.DescontoInvalidoError import DescontoInvalidoError
-
-if TYPE_CHECKING:
-    from modelo.Pedido import Pedido
+from modelo.Pedido import Pedido
 
 
 class DescontoPercentual(Desconto):
@@ -14,7 +8,7 @@ class DescontoPercentual(Desconto):
 
     def __init__(self, percentual: float) -> None:
         super().__init__("Cupom percentual")
-        self.percentual = percentual  # passa pelo setter, que valida
+        self._percentual = percentual  # passa pelo setter, que valida
 
     @property
     def percentual(self) -> float:

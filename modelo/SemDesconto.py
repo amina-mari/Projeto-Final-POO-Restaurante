@@ -1,9 +1,5 @@
-from __future__ import annotations
-from typing import TYPE_CHECKING
 from modelo.Desconto import Desconto
-
-if TYPE_CHECKING:
-    from modelo.Pedido import Pedido
+from modelo.Pedido import Pedido
 
 
 class SemDesconto(Desconto):

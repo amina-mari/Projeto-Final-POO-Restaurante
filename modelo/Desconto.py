@@ -1,9 +1,5 @@
-from __future__ import annotations
 from abc import ABC, abstractmethod
-from typing import TYPE_CHECKING
-
-if TYPE_CHECKING:
-    from modelo.Pedido import Pedido
+from modelo.Pedido import Pedido
 
 class Desconto(ABC):
     """Regra de desconto aplicada à conta de um pedido."""
