@@ -3,7 +3,7 @@ from modelo.ItemPedido import ItemPedido
 
 class Bebida(ItemPedido):
     def __init__(self, nome, valor, descricao=""):
-        self.super().__init__(nome, valor, descricao)
+        super().__init__(nome, valor, descricao)
 
     def tempo_preparo_minutos(self):
         return 3

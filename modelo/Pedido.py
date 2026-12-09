@@ -1,9 +1,9 @@
-from ItemPedido import ItemPedido
-from PedidoVazioError import PedidoVazioError
-from PedidoFechadoError import PedidoFechadoError
+from modelo.ItemPedido import ItemPedido
+from modelo.PedidoVazioError import PedidoVazioError
+from modelo.PedidoFechadoError import PedidoFechadoError
 
 class Pedido(): 
-    def __init__(self, itens: list[(ItemPedido, int)]):
+    def __init__(self, itens: list[list[ItemPedido, int]] = []):
         self.itens_pedido = itens
         self.itens_pedido = self.agrupar_itens(itens)
         self.aberto = True
@@ -16,9 +16,9 @@ class Pedido():
         
         return valor_total
     
-    def adicionar_itens(self, lista_itens: list[(ItemPedido, int)]):
+    def adicionar_itens(self, lista_itens: list[list[ItemPedido, int]]):
         for item in lista_itens:
-            if(item[1] <= 1):
+            if(item[1] < 1):
                 raise PedidoVazioError("Não se pode adicionar uma quantidade igual ou menor que 1 a um item. Item: {item[0]}")
         
         if(self.aberto == False):
@@ -33,7 +33,7 @@ class Pedido():
                     self.itens_pedido.pop(indice)
                     break
                 if(quantidade < item[1] and quantidade > 0):
-                    nova_tupla = (item[0], item[1] - quantidade)
+                    nova_tupla = [item[0], item[1] - quantidade]
                     item = nova_tupla
 
     def fechar_pedido(self): 
@@ -59,9 +59,17 @@ class Pedido():
     def agrupar_itens(self, novos_itens): 
         copia_itens = self.itens_pedido[:]
 
-        for item in copia_itens:
+        for index, item in enumerate(copia_itens):
             for item_novo in novos_itens:
                 if(item[0] == item_novo[0]):
-                    nova_tupla = (item[0], item[1] + item_novo[1])
-                    item = nova_tupla
+                    print(item[0], item[1])
+                    print(item_novo[0], item_novo[1])
+                    copia_itens[index] = [item[0], item[1] + item_novo[1]]
+                    # print(item)
         return copia_itens
+    
+    def __str__(self):
+        lista_itens_str = "Itens do Pedido: \n"
+        for item in self.itens_pedido:
+            lista_itens_str += str(item[0]) + " - Quantidade: " + str(item[1]) +"\n"
+        return lista_itens_str

@@ -13,3 +13,8 @@ class ItemPedido(ABC):
 
     def __str__(self):
         return f"{self.nome} - R$ {self.valor:.2f} ({self.tempo_preparo_minutos()} min)"
+    
+    def __eq__(self, outro: object) -> bool:
+        if not isinstance(outro, ItemPedido):
+            return NotImplemented
+        return (self.nome == outro.nome)

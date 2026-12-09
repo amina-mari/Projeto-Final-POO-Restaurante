@@ -24,7 +24,7 @@ class Cardapio():
         self.itens_cardapio.pop(indice)
 
     def listar_itens(self) -> str:
-        lista_string = "Itens Cardápio\n\n"
+        lista_string = "Itens Cardápio\n"
         itens_por_categoria = {}
 
         for item in self.itens_cardapio:

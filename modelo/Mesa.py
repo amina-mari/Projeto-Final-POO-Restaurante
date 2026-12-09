@@ -2,22 +2,30 @@ from modelo.Pedido import Pedido
 from modelo.Desconto import Desconto
 from modelo.DescontoCombo import DescontoCombo
 from modelo.DescontoPercentual import DescontoPercentual
+from modelo.SemDesconto import SemDesconto
 from modelo.Prato import Prato
 from modelo.Bebida import Bebida
 from modelo.Sobremesa import Sobremesa
+from modelo.PedidoFechadoError import PedidoFechadoError
 
 
 class Mesa():
     def __init__(self):
         self.livre = True
-        self.pedido: Pedido  = None
+        self.pedido: Pedido = None
         self.contas_fechadas = []
 
-    def adicionar_pedido(self, pedido_adicionado: Pedido):
+    def adicionar_pedido(self, novos_itens):
         self.livre = False
-        if (self.pedido.aberto):
-            self.pedido.adicionar_itens(pedido_adicionado.itens_pedido)
-            return
+        if(self.pedido):    
+            if (self.pedido.aberto):
+                self.pedido.adicionar_itens(novos_itens)
+                return
+            else: 
+                raise PedidoFechadoError("O pedido se encontra fechado: {self.pedido}")
+        else:
+            self.pedido = Pedido(novos_itens)
+            self.pedido.aberto = True
 
     def conta_final(self, desconto_atendente: int = 0):
         subtotal = 0
@@ -34,15 +42,15 @@ class Mesa():
         for item in self.pedido.itens_pedido:
             if (item[0].nome in itens.keys()):
                 itens[item[0].nome] = {
-                    "categoria": item[0].__class__,
+                    "categoria": item[0].__class__.__name__,
                     "quantidade": itens[item[0].nome]["quantidade"] + item[1],
                     "valor": itens[item[0].nome]["valor"] + item[1] * item[0].valor
                 }
             else:
-                itens[item.nome] = {
-                    "categoria": item.__class__,
-                    "quantidade": quantidade,
-                    "valor": quantidade * item.valor
+                itens[item[0].nome] = {
+                    "categoria": item.__class__.__name__,
+                    "quantidade": item[1],
+                    "valor": item[1] * item.valor
                 }
 
             if (isinstance(item, Prato)):
@@ -57,11 +65,10 @@ class Mesa():
         elif (bebida and prato and sobremesa):
             desconto_conta = DescontoCombo()
         else:
-            desconto_conta = None
+            desconto_conta = SemDesconto()
 
         desconto = 0.0
-        if (desconto_conta is not None):
-            desconto += desconto_conta.calcular(self.pedido)
+        desconto = desconto_conta.calcular(self.pedido)
 
         subtotal_com_desconto = subtotal - desconto
         total = subtotal_com_desconto * taxa_servico
