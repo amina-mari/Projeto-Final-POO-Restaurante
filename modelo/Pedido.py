@@ -5,7 +5,6 @@ from modelo.PedidoFechadoError import PedidoFechadoError
 class Pedido(): 
     def __init__(self, itens: list[list[ItemPedido, int]] = []):
         self.itens_pedido = itens
-        self.itens_pedido = self.agrupar_itens(itens)
         self.aberto = True
     
     @property

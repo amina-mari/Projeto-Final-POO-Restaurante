@@ -6,4 +6,4 @@ class Sobremesa(ItemPedido):
         super().__init__(nome, valor, descricao)
 
     def tempo_preparo_minutos(self):
-        return 5
+        return 8

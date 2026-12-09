@@ -57,11 +57,34 @@ cardapio.incluir_item(sobremesa7)
 
 print(cardapio.listar_itens())
 
+sobremesa8 = Sobremesa("Mousse de Limão", 23.00, "Individual")
+
+cardapio.incluir_item(sobremesa8)
+
+print(cardapio.listar_itens())
+
+cardapio.editar_item(sobremesa8, "Mousse de Limão Siciliano")
+
+print(cardapio.listar_itens())
+
+cardapio.excluir_item(sobremesa8)
+
+print(cardapio.listar_itens())
+
 restaurante = Restaurante(cardapio, 7)
 
 restaurante.abrir_pedido(6, [(prato5, 1), (prato3, 2), (bebida5, 1)])
-# restaurante.abrir_pedido(6, [(prato5, 1), (prato3, 2), (bebida5, 1)])
+restaurante.abrir_pedido(6, [(prato5, 1), (prato3, 2), (bebida5, 1)])
 
 print(restaurante.mesas[6].pedido)
+
+restaurante.mesas[6].pedido.fechar_pedido()
+
+try:
+    restaurante.abrir_pedido(6, [(prato5, 1), (prato3, 2), (bebida5, 1)])
+except Exception as erro:
+    print(erro)
+
+print(restaurante.mesas[6].conta_final())
 
 restaurante.abrir_pedido(3, [(prato5, 1), (prato3, 2), (bebida5, 1)])

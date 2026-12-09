@@ -29,7 +29,7 @@ class Mesa():
 
     def conta_final(self, desconto_atendente: int = 0):
         subtotal = 0
-        taxa_servico = 1.1
+        taxa_servico = 10
         bebida = False
         prato = False
         sobremesa = False
@@ -50,7 +50,7 @@ class Mesa():
                 itens[item[0].nome] = {
                     "categoria": item.__class__.__name__,
                     "quantidade": item[1],
-                    "valor": item[1] * item.valor
+                    "valor": item[1] * item[0].valor
                 }
 
             if (isinstance(item, Prato)):
@@ -71,10 +71,31 @@ class Mesa():
         desconto = desconto_conta.calcular(self.pedido)
 
         subtotal_com_desconto = subtotal - desconto
-        total = subtotal_com_desconto * taxa_servico
+        total = subtotal_com_desconto + subtotal_com_desconto * taxa_servico/100
 
         self.livre = True
 
         fechamento = (itens, subtotal, desconto, taxa_servico, total)
         self.contas_fechadas.append(fechamento)
-        return fechamento
+
+        string_fechamento = "Conta"
+        string_fechamento += "\nItens do Pedido: \n"
+
+        for item in itens:
+            string_fechamento += item + " - Quantidade: " + str(itens[item]["quantidade"]) + " - Valor: " + str(itens[item]["valor"])
+            string_fechamento += "\n"
+        
+        string_fechamento += "\n"
+        string_fechamento += "Subtotal: "
+        string_fechamento += str(subtotal)
+
+        string_fechamento += "\nDesconto: "
+        string_fechamento += str(desconto)
+
+        string_fechamento += "\nTaxa de Serviço: "
+        string_fechamento += str(taxa_servico) + "%"
+
+        string_fechamento += "\nTotal: "
+        string_fechamento += str(total)
+
+        return string_fechamento
