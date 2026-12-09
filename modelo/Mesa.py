@@ -10,19 +10,14 @@ from modelo.Sobremesa import Sobremesa
 class Mesa():
     def __init__(self):
         self.livre = True
-        self.pedidos: list[Pedido] = []
-        self.desconto: Desconto = None
+        self.pedido: Pedido  = None
         self.contas_fechadas = []
 
     def adicionar_pedido(self, pedido_adicionado: Pedido):
         self.livre = False
-
-        for pedido in self.pedidos:
-            if (pedido.aberto):
-                pedido.adicionar_itens(pedido_adicionado.itens_pedido)
-                return
-
-        self.pedidos.append(pedido_adicionado)
+        if (self.pedido.aberto):
+            self.pedido.adicionar_itens(pedido_adicionado.itens_pedido)
+            return
 
     def conta_final(self, desconto_atendente: int = 0):
         subtotal = 0
@@ -30,49 +25,48 @@ class Mesa():
         bebida = False
         prato = False
         sobremesa = False
+        desconto_conta = None
         itens = {}
 
-        for pedido in self.pedidos:
-            subtotal += pedido.valor
 
-            for item, quantidade in pedido.itens_pedido:
-                if (item.nome in itens.keys()):
-                    itens[item.nome] = {
-                        "categoria": item.__class__,
-                        "quantidade": itens[item.nome]["quantidade"] + quantidade,
-                        "valor": itens[item.nome]["valor"] + quantidade * item.valor
-                    }
-                else:
-                    itens[item.nome] = {
-                        "categoria": item.__class__,
-                        "quantidade": quantidade,
-                        "valor": quantidade * item.valor
-                    }
+        subtotal += self.pedido.valor
 
-                if (isinstance(item, Prato)):
-                    prato = True
-                if (isinstance(item, Sobremesa)):
-                    sobremesa = True
-                if (isinstance(item, Bebida)):
-                    bebida = True
+        for item in self.pedido.itens_pedido:
+            if (item[0].nome in itens.keys()):
+                itens[item[0].nome] = {
+                    "categoria": item[0].__class__,
+                    "quantidade": itens[item[0].nome]["quantidade"] + item[1],
+                    "valor": itens[item[0].nome]["valor"] + item[1] * item[0].valor
+                }
+            else:
+                itens[item.nome] = {
+                    "categoria": item.__class__,
+                    "quantidade": quantidade,
+                    "valor": quantidade * item.valor
+                }
+
+            if (isinstance(item, Prato)):
+                prato = True
+            if (isinstance(item, Sobremesa)):
+                sobremesa = True
+            if (isinstance(item, Bebida)):
+                bebida = True
 
         if (desconto_atendente > 0):
-            self.desconto = DescontoPercentual(desconto_atendente)
+            desconto_conta = DescontoPercentual(desconto_atendente)
         elif (bebida and prato and sobremesa):
-            self.desconto = DescontoCombo()
+            desconto_conta = DescontoCombo()
         else:
-            self.desconto = None
+            desconto_conta = None
 
         desconto = 0.0
-        if (self.desconto is not None):
-            for pedido in self.pedidos:
-                desconto += self.desconto.calcular(pedido)
+        if (desconto_conta is not None):
+            desconto += desconto_conta.calcular(self.pedido)
 
         subtotal_com_desconto = subtotal - desconto
         total = subtotal_com_desconto * taxa_servico
 
         self.livre = True
-        self.pedidos = []
 
         fechamento = (itens, subtotal, desconto, taxa_servico, total)
         self.contas_fechadas.append(fechamento)
