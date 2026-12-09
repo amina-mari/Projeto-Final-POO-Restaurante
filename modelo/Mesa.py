@@ -36,8 +36,9 @@ class Mesa():
         desconto_conta = None
         itens = {}
 
-
         subtotal += self.pedido.valor
+
+
 
         for item in self.pedido.itens_pedido:
             if (item[0].nome in itens.keys()):
@@ -48,7 +49,7 @@ class Mesa():
                 }
             else:
                 itens[item[0].nome] = {
-                    "categoria": item.__class__.__name__,
+                    "categoria": item[0].__class__.__name__,
                     "quantidade": item[1],
                     "valor": item[1] * item[0].valor
                 }
@@ -69,6 +70,10 @@ class Mesa():
 
         desconto = 0.0
         desconto = desconto_conta.calcular(self.pedido)
+        percentual_desconto = desconto/subtotal
+
+        for item in itens:
+            itens[item]["valor_com_desconto"] = (itens[item]["valor"] - itens[item]["valor"] * percentual_desconto) + itens[item]["valor"] * taxa_servico/100
 
         subtotal_com_desconto = subtotal - desconto
         total = subtotal_com_desconto + subtotal_com_desconto * taxa_servico/100

@@ -27,11 +27,20 @@ class Restaurante():
             pedidos_restaurante.append(mesa.pedido)
             for conta in mesa.contas_fechadas:
                 for item in conta[0]:
-                    if(item["categoria"] in faturamento_por_categoria.keys()):
-                        faturamento_por_categoria[item["categoria"]] += item["valor"]
+                    if(conta[0][item]["categoria"] in faturamento_por_categoria.keys()):
+                        faturamento_por_categoria[conta[0][item]["categoria"]] += conta[0][item]["valor_com_desconto"]
                     else:
-                        faturamento_por_categoria[item["categoria"]] = item["valor"]
-                for categoria_valor in faturamento_por_categoria:
-                    categoria_valor *= conta[2]
+                        faturamento_por_categoria[conta[0][item]["categoria"]] = conta[0][item]["valor_com_desconto"]
         
-        return (pedidos_restaurante, faturamento_por_categoria)
+        faturamento_string = "Faturamento"
+        faturamento_string += "\nPedidos"
+
+        for pedido in pedidos_restaurante:
+            faturamento_string += str(pedido) + "\n"
+        
+        faturamento_string += "\nFaturamento por Categoria: \n"
+
+        for categoria in faturamento_por_categoria:
+            faturamento_string += categoria + ": " + str(faturamento_por_categoria[categoria]) + "\n"
+
+        return faturamento_string

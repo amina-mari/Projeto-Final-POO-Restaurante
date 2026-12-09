@@ -61,10 +61,7 @@ class Pedido():
         for index, item in enumerate(copia_itens):
             for item_novo in novos_itens:
                 if(item[0] == item_novo[0]):
-                    print(item[0], item[1])
-                    print(item_novo[0], item_novo[1])
                     copia_itens[index] = [item[0], item[1] + item_novo[1]]
-                    # print(item)
         return copia_itens
     
     def __str__(self):

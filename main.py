@@ -88,3 +88,5 @@ except Exception as erro:
 print(restaurante.mesas[6].conta_final())
 
 restaurante.abrir_pedido(3, [(prato5, 1), (prato3, 2), (bebida5, 1)])
+
+print(restaurante.faturamento)
